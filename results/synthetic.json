@@ -1,0 +1,681 @@
+{
+  "calibration_tail": 0.01,
+  "epochs": 8,
+  "group": "synthetic",
+  "macro_by_series": {
+    "dense_autoencoder": {
+      "event_f1": {
+        "mean": 0.41308243727598565,
+        "sample_sd": 0.08876396731269823,
+        "series_count": 3
+      },
+      "event_recall": {
+        "mean": 1.0,
+        "sample_sd": 0.0,
+        "series_count": 3
+      },
+      "false_alarms_per_1000_normal_points": {
+        "mean": 38.888888888888886,
+        "sample_sd": 19.7515431495902,
+        "series_count": 3
+      },
+      "false_alert_events_per_scored_hour": {
+        "mean": 0.89197224975223,
+        "sample_sd": 0.33108608698691905,
+        "series_count": 3
+      },
+      "median_detection_delay_samples": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "series_count": 3
+      },
+      "median_detection_delay_seconds": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "series_count": 3
+      },
+      "point_average_precision": {
+        "mean": 0.8728404248241809,
+        "sample_sd": 0.018722973142145206,
+        "series_count": 3
+      },
+      "point_f1": {
+        "mean": 0.80821903436866,
+        "sample_sd": 0.03462683562267738,
+        "series_count": 3
+      },
+      "score_p95_us": {
+        "mean": 2662.6208333333298,
+        "sample_sd": 4486.572359910799,
+        "series_count": 3
+      }
+    },
+    "isolation_forest": {
+      "event_f1": {
+        "mean": 0.2608187134502924,
+        "sample_sd": 0.11075350270091318,
+        "series_count": 3
+      },
+      "event_recall": {
+        "mean": 0.3333333333333333,
+        "sample_sd": 0.2309401076758503,
+        "series_count": 3
+      },
+      "false_alarms_per_1000_normal_points": {
+        "mean": 44.44444444444445,
+        "sample_sd": 39.078900877931055,
+        "series_count": 3
+      },
+      "false_alert_events_per_scored_hour": {
+        "mean": 0.3964321110009911,
+        "sample_sd": 0.3484320283696124,
+        "series_count": 3
+      },
+      "median_detection_delay_samples": {
+        "mean": 13.666666666666666,
+        "sample_sd": 1.1547005383792517,
+        "series_count": 3
+      },
+      "median_detection_delay_seconds": {
+        "mean": 820.0,
+        "sample_sd": 69.2820323027551,
+        "series_count": 3
+      },
+      "point_average_precision": {
+        "mean": 0.32821490994498986,
+        "sample_sd": 0.14858558082350645,
+        "series_count": 3
+      },
+      "point_f1": {
+        "mean": 0.17402805474595626,
+        "sample_sd": 0.08535919197158931,
+        "series_count": 3
+      },
+      "score_p95_us": {
+        "mean": 309015.7007166664,
+        "sample_sd": 226479.60368334272,
+        "series_count": 3
+      }
+    },
+    "lstm_forecaster": {
+      "event_f1": {
+        "mean": 0.5512555899552803,
+        "sample_sd": 0.2704715961375039,
+        "series_count": 3
+      },
+      "event_recall": {
+        "mean": 1.0,
+        "sample_sd": 0.0,
+        "series_count": 3
+      },
+      "false_alarms_per_1000_normal_points": {
+        "mean": 29.259259259259263,
+        "sample_sd": 36.351054688340646,
+        "series_count": 3
+      },
+      "false_alert_events_per_scored_hour": {
+        "mean": 0.6937561942517344,
+        "sample_sd": 0.6683732527289342,
+        "series_count": 3
+      },
+      "median_detection_delay_samples": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "series_count": 3
+      },
+      "median_detection_delay_seconds": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "series_count": 3
+      },
+      "point_average_precision": {
+        "mean": 0.8945142295710964,
+        "sample_sd": 0.08513369592453615,
+        "series_count": 3
+      },
+      "point_f1": {
+        "mean": 0.8188750636434016,
+        "sample_sd": 0.09663431989098782,
+        "series_count": 3
+      },
+      "score_p95_us": {
+        "mean": 11190.936416666664,
+        "sample_sd": 11936.496665202467,
+        "series_count": 3
+      }
+    },
+    "rolling_mad": {
+      "event_f1": {
+        "mean": 0.45959124390496936,
+        "sample_sd": 0.22384274476739902,
+        "series_count": 3
+      },
+      "event_recall": {
+        "mean": 1.0,
+        "sample_sd": 0.0,
+        "series_count": 3
+      },
+      "false_alarms_per_1000_normal_points": {
+        "mean": 38.148148148148145,
+        "sample_sd": 21.266484770304583,
+        "series_count": 3
+      },
+      "false_alert_events_per_scored_hour": {
+        "mean": 0.89197224975223,
+        "sample_sd": 0.6035019761204491,
+        "series_count": 3
+      },
+      "median_detection_delay_samples": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "series_count": 3
+      },
+      "median_detection_delay_seconds": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "series_count": 3
+      },
+      "point_average_precision": {
+        "mean": 0.2903711041547002,
+        "sample_sd": 0.0635704788488789,
+        "series_count": 3
+      },
+      "point_f1": {
+        "mean": 0.31177292111916005,
+        "sample_sd": 0.03845646670715627,
+        "series_count": 3
+      },
+      "score_p95_us": {
+        "mean": 8399.500499999996,
+        "sample_sd": 12218.198378188406,
+        "series_count": 3
+      }
+    }
+  },
+  "per_series": [
+    {
+      "calibration_windows": 241,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 3,
+      "first_scored_test_index": 1039,
+      "fit_end": 768,
+      "fit_windows": 753,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 15,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 5,
+          "detection_delays_samples": [
+            0,
+            3,
+            0,
+            1,
+            0
+          ],
+          "event_f1": 0.5,
+          "event_precision": 0.3333333333333333,
+          "event_recall": 1.0,
+          "false_alarm_events": 10,
+          "false_alarms_per_1000_normal_points": 23.333333333333332,
+          "false_alert_events_per_scored_hour": 0.5946481665014867,
+          "fit_seconds": 0.235259775,
+          "fn": 20,
+          "fp": 21,
+          "median_detection_delay_samples": 0.0,
+          "median_detection_delay_seconds": 0.0,
+          "point_average_precision": 0.8710960780090665,
+          "point_f1": 0.8127853881278538,
+          "point_false_alarm_rate": 0.023333333333333334,
+          "point_precision": 0.8090909090909091,
+          "point_recall": 0.8165137614678899,
+          "point_roc_auc": 0.9858715596330276,
+          "score_p50_us": 36.834,
+          "score_p95_us": 7843.14009999999,
+          "threshold": 1.321491032152942,
+          "timed_single_windows": 30,
+          "tn": 879,
+          "tp": 89,
+          "true_events": 5
+        },
+        "isolation_forest": {
+          "alert_events": 1,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            13
+          ],
+          "event_f1": 0.3333333333333333,
+          "event_precision": 1.0,
+          "event_recall": 0.2,
+          "false_alarm_events": 0,
+          "false_alarms_per_1000_normal_points": 3.3333333333333335,
+          "false_alert_events_per_scored_hour": 0.0,
+          "fit_seconds": 5.985486498,
+          "fn": 95,
+          "fp": 3,
+          "median_detection_delay_samples": 13.0,
+          "median_detection_delay_seconds": 780.0,
+          "point_average_precision": 0.4989723559570453,
+          "point_f1": 0.2222222222222222,
+          "point_false_alarm_rate": 0.0033333333333333335,
+          "point_precision": 0.8235294117647058,
+          "point_recall": 0.12844036697247707,
+          "point_roc_auc": 0.8427726809378185,
+          "score_p50_us": 255785.0405,
+          "score_p95_us": 526885.29455,
+          "threshold": 0.6594748858517802,
+          "timed_single_windows": 30,
+          "tn": 897,
+          "tp": 14,
+          "true_events": 5
+        },
+        "lstm_forecaster": {
+          "alert_events": 7,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 5,
+          "detection_delays_samples": [
+            0,
+            13,
+            0,
+            0,
+            0
+          ],
+          "event_f1": 0.8333333333333334,
+          "event_precision": 0.7142857142857143,
+          "event_recall": 1.0,
+          "false_alarm_events": 2,
+          "false_alarms_per_1000_normal_points": 5.555555555555555,
+          "false_alert_events_per_scored_hour": 0.11892963330029732,
+          "fit_seconds": 7.139018771,
+          "fn": 15,
+          "fp": 5,
+          "median_detection_delay_samples": 0.0,
+          "median_detection_delay_seconds": 0.0,
+          "point_average_precision": 0.9438004187325162,
+          "point_f1": 0.9038461538461539,
+          "point_false_alarm_rate": 0.005555555555555556,
+          "point_precision": 0.9494949494949495,
+          "point_recall": 0.8623853211009175,
+          "point_roc_auc": 0.9887665647298676,
+          "score_p50_us": 9419.2915,
+          "score_p95_us": 24956.95284999999,
+          "threshold": 1.7753772221241089,
+          "timed_single_windows": 30,
+          "tn": 895,
+          "tp": 94,
+          "true_events": 5
+        },
+        "rolling_mad": {
+          "alert_events": 22,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 5,
+          "detection_delays_samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "event_f1": 0.37037037037037035,
+          "event_precision": 0.22727272727272727,
+          "event_recall": 1.0,
+          "false_alarm_events": 17,
+          "false_alarms_per_1000_normal_points": 41.111111111111114,
+          "false_alert_events_per_scored_hour": 1.0109018830525272,
+          "fit_seconds": 3.075e-06,
+          "fn": 86,
+          "fp": 37,
+          "median_detection_delay_samples": 0.0,
+          "median_detection_delay_seconds": 0.0,
+          "point_average_precision": 0.21740726874449917,
+          "point_f1": 0.27218934911242604,
+          "point_false_alarm_rate": 0.04111111111111111,
+          "point_precision": 0.38333333333333336,
+          "point_recall": 0.21100917431192662,
+          "point_roc_auc": 0.6382976554536187,
+          "score_p50_us": 167.074,
+          "score_p95_us": 22483.08809999999,
+          "threshold": 5.7304637242070715,
+          "timed_single_windows": 30,
+          "tn": 863,
+          "tp": 23,
+          "true_events": 5
+        }
+      },
+      "sample_interval_seconds": 60,
+      "samples": 2048,
+      "series": "synthetic-7",
+      "test_windows": 1009,
+      "train_end": 1024,
+      "unscored_test_prefix": 15
+    },
+    {
+      "calibration_windows": 241,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 3,
+      "first_scored_test_index": 1039,
+      "fit_end": 768,
+      "fit_windows": 753,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 26,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 5,
+          "detection_delays_samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "event_f1": 0.3225806451612903,
+          "event_precision": 0.19230769230769232,
+          "event_recall": 1.0,
+          "false_alarm_events": 21,
+          "false_alarms_per_1000_normal_points": 61.111111111111114,
+          "false_alert_events_per_scored_hour": 1.248761149653122,
+          "fit_seconds": 0.036203107,
+          "fn": 6,
+          "fp": 55,
+          "median_detection_delay_samples": 0.0,
+          "median_detection_delay_seconds": 0.0,
+          "point_average_precision": 0.8550506673583547,
+          "point_f1": 0.7715355805243446,
+          "point_false_alarm_rate": 0.06111111111111111,
+          "point_precision": 0.6518987341772152,
+          "point_recall": 0.944954128440367,
+          "point_roc_auc": 0.982395514780836,
+          "score_p50_us": 36.2025,
+          "score_p95_us": 103.93074999999972,
+          "threshold": 0.8422926654055626,
+          "timed_single_windows": 30,
+          "tn": 845,
+          "tp": 103,
+          "true_events": 5
+        },
+        "isolation_forest": {
+          "alert_events": 10,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            15
+          ],
+          "event_f1": 0.13333333333333333,
+          "event_precision": 0.1,
+          "event_recall": 0.2,
+          "false_alarm_events": 9,
+          "false_alarms_per_1000_normal_points": 48.888888888888886,
+          "false_alert_events_per_scored_hour": 0.535183349851338,
+          "fit_seconds": 0.618594175,
+          "fn": 103,
+          "fp": 44,
+          "median_detection_delay_samples": 15.0,
+          "median_detection_delay_seconds": 900.0,
+          "point_average_precision": 0.2283760416340648,
+          "point_f1": 0.07547169811320754,
+          "point_false_alarm_rate": 0.04888888888888889,
+          "point_precision": 0.12,
+          "point_recall": 0.05504587155963303,
+          "point_roc_auc": 0.7945769622833843,
+          "score_p50_us": 26536.9455,
+          "score_p95_us": 74810.6322,
+          "threshold": 0.5966197305669586,
+          "timed_single_windows": 30,
+          "tn": 856,
+          "tp": 6,
+          "true_events": 5
+        },
+        "lstm_forecaster": {
+          "alert_events": 29,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 5,
+          "detection_delays_samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "event_f1": 0.29411764705882354,
+          "event_precision": 0.1724137931034483,
+          "event_recall": 1.0,
+          "false_alarm_events": 24,
+          "false_alarms_per_1000_normal_points": 71.11111111111111,
+          "false_alert_events_per_scored_hour": 1.4271555996035679,
+          "fit_seconds": 1.475425491,
+          "fn": 13,
+          "fp": 64,
+          "median_detection_delay_samples": 0.0,
+          "median_detection_delay_seconds": 0.0,
+          "point_average_precision": 0.7962104273489992,
+          "point_f1": 0.7137546468401487,
+          "point_false_alarm_rate": 0.07111111111111111,
+          "point_precision": 0.6,
+          "point_recall": 0.8807339449541285,
+          "point_roc_auc": 0.9696126401630989,
+          "score_p50_us": 1401.5605,
+          "score_p95_us": 4901.6843,
+          "threshold": 0.7710474627807237,
+          "timed_single_windows": 30,
+          "tn": 836,
+          "tp": 96,
+          "true_events": 5
+        },
+        "rolling_mad": {
+          "alert_events": 29,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 5,
+          "detection_delays_samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "event_f1": 0.29411764705882354,
+          "event_precision": 0.1724137931034483,
+          "event_recall": 1.0,
+          "false_alarm_events": 24,
+          "false_alarms_per_1000_normal_points": 57.77777777777778,
+          "false_alert_events_per_scored_hour": 1.4271555996035679,
+          "fit_seconds": 4.579e-06,
+          "fn": 79,
+          "fp": 52,
+          "median_detection_delay_samples": 0.0,
+          "median_detection_delay_seconds": 0.0,
+          "point_average_precision": 0.31989494577868627,
+          "point_f1": 0.31413612565445026,
+          "point_false_alarm_rate": 0.057777777777777775,
+          "point_precision": 0.36585365853658536,
+          "point_recall": 0.27522935779816515,
+          "point_roc_auc": 0.6686340468909276,
+          "score_p50_us": 187.437,
+          "score_p95_us": 2081.441349999999,
+          "threshold": 4.903640623592608,
+          "timed_single_windows": 30,
+          "tn": 848,
+          "tp": 30,
+          "true_events": 5
+        }
+      },
+      "sample_interval_seconds": 60,
+      "samples": 2048,
+      "series": "synthetic-19",
+      "test_windows": 1009,
+      "train_end": 1024,
+      "unscored_test_prefix": 15
+    },
+    {
+      "calibration_windows": 241,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 3,
+      "first_scored_test_index": 1039,
+      "fit_end": 768,
+      "fit_windows": 753,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 19,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 5,
+          "detection_delays_samples": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "event_f1": 0.4166666666666667,
+          "event_precision": 0.2631578947368421,
+          "event_recall": 1.0,
+          "false_alarm_events": 14,
+          "false_alarms_per_1000_normal_points": 32.22222222222222,
+          "false_alert_events_per_scored_hour": 0.8325074331020813,
+          "fit_seconds": 0.08147301,
+          "fn": 9,
+          "fp": 29,
+          "median_detection_delay_samples": 0.0,
+          "median_detection_delay_seconds": 0.0,
+          "point_average_precision": 0.8923745291051215,
+          "point_f1": 0.8403361344537815,
+          "point_false_alarm_rate": 0.03222222222222222,
+          "point_precision": 0.7751937984496124,
+          "point_recall": 0.9174311926605505,
+          "point_roc_auc": 0.987940876656473,
+          "score_p50_us": 34.0135,
+          "score_p95_us": 40.79165,
+          "threshold": 1.2456469589326635,
+          "timed_single_windows": 30,
+          "tn": 871,
+          "tp": 100,
+          "true_events": 5
+        },
+        "isolation_forest": {
+          "alert_events": 14,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 3,
+          "detection_delays_samples": [
+            8,
+            13,
+            22
+          ],
+          "event_f1": 0.3157894736842105,
+          "event_precision": 0.21428571428571427,
+          "event_recall": 0.6,
+          "false_alarm_events": 11,
+          "false_alarms_per_1000_normal_points": 81.11111111111111,
+          "false_alert_events_per_scored_hour": 0.6541129831516352,
+          "fit_seconds": 0.311457122,
+          "fn": 86,
+          "fp": 73,
+          "median_detection_delay_samples": 13.0,
+          "median_detection_delay_seconds": 780.0,
+          "point_average_precision": 0.2572963322438594,
+          "point_f1": 0.22439024390243903,
+          "point_false_alarm_rate": 0.0811111111111111,
+          "point_precision": 0.23958333333333334,
+          "point_recall": 0.21100917431192662,
+          "point_roc_auc": 0.8273394495412845,
+          "score_p50_us": 35155.641,
+          "score_p95_us": 325351.1753999992,
+          "threshold": 0.5651065246168242,
+          "timed_single_windows": 30,
+          "tn": 827,
+          "tp": 23,
+          "true_events": 5
+        },
+        "lstm_forecaster": {
+          "alert_events": 14,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 5,
+          "detection_delays_samples": [
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          "event_f1": 0.5263157894736842,
+          "event_precision": 0.35714285714285715,
+          "event_recall": 1.0,
+          "false_alarm_events": 9,
+          "false_alarms_per_1000_normal_points": 11.11111111111111,
+          "false_alert_events_per_scored_hour": 0.535183349851338,
+          "fit_seconds": 1.776051091,
+          "fn": 23,
+          "fp": 10,
+          "median_detection_delay_samples": 0.0,
+          "median_detection_delay_seconds": 0.0,
+          "point_average_precision": 0.9435318426317739,
+          "point_f1": 0.8390243902439024,
+          "point_false_alarm_rate": 0.011111111111111112,
+          "point_precision": 0.8958333333333334,
+          "point_recall": 0.7889908256880734,
+          "point_roc_auc": 0.9929765545361875,
+          "score_p50_us": 1996.442,
+          "score_p95_us": 3714.1721,
+          "threshold": 1.496618169405829,
+          "timed_single_windows": 30,
+          "tn": 890,
+          "tp": 86,
+          "true_events": 5
+        },
+        "rolling_mad": {
+          "alert_events": 9,
+          "calibration_observed_rate": 0.008298755186721992,
+          "detected_events": 5,
+          "detection_delays_samples": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "event_f1": 0.7142857142857143,
+          "event_precision": 0.5555555555555556,
+          "event_recall": 1.0,
+          "false_alarm_events": 4,
+          "false_alarms_per_1000_normal_points": 15.555555555555555,
+          "false_alert_events_per_scored_hour": 0.23785926660059464,
+          "fit_seconds": 2.394e-06,
+          "fn": 83,
+          "fp": 14,
+          "median_detection_delay_samples": 0.0,
+          "median_detection_delay_seconds": 0.0,
+          "point_average_precision": 0.33381109794091524,
+          "point_f1": 0.348993288590604,
+          "point_false_alarm_rate": 0.015555555555555555,
+          "point_precision": 0.65,
+          "point_recall": 0.23853211009174313,
+          "point_roc_auc": 0.6913659531090723,
+          "score_p50_us": 167.845,
+          "score_p95_us": 633.9720499999996,
+          "threshold": 6.8848250432943425,
+          "timed_single_windows": 30,
+          "tn": 886,
+          "tp": 26,
+          "true_events": 5
+        }
+      },
+      "sample_interval_seconds": 60,
+      "samples": 2048,
+      "series": "synthetic-43",
+      "test_windows": 1009,
+      "train_end": 1024,
+      "unscored_test_prefix": 15
+    }
+  ],
+  "protocol": "LabGuard 0.1 chronological holdout (not the official TSB-AD leaderboard protocol)",
+  "runtime": {
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "platform": "Linux",
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0"
+  },
+  "seeds": [
+    7,
+    19,
+    43
+  ],
+  "window": 16
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labguard-tsad"
+version = "0.1.0"
+description = "Offline time-series anomaly benchmark for home-lab telemetry"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+  "numpy==2.3.5", "scikit-learn==1.8.0", "threadpoolctl==3.6.0",
+]
+
+[project.scripts]
+labguard = "labguard.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["labguard*"]
