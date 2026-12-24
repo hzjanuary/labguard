@@ -1,0 +1,2020 @@
+{
+  "calibration_tail": 0.01,
+  "candidate": "Max of causal rolling MAD and fit-only global median/MAD; no held-out tuning.",
+  "epochs": 8,
+  "excluded_series": [
+    {
+      "reason": "nonfinite_or_nonmonotonic_timestamp",
+      "samples": 4730,
+      "series": "realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv"
+    },
+    {
+      "reason": "nonfinite_or_nonmonotonic_timestamp",
+      "samples": 4032,
+      "series": "realKnownCause/ec2_request_latency_system_failure.csv"
+    },
+    {
+      "reason": "nonfinite_or_nonmonotonic_timestamp",
+      "samples": 22695,
+      "series": "realKnownCause/machine_temperature_system_failure.csv"
+    }
+  ],
+  "group": "NAB real telemetry / annotated anomaly windows",
+  "macro_by_series": {
+    "dense_autoencoder": {
+      "event_f1": {
+        "mean": 0.06085262412483021,
+        "sample_sd": 0.06566416372893091,
+        "series_count": 7
+      },
+      "event_recall": {
+        "mean": 0.9285714285714286,
+        "sample_sd": 0.18898223650461363,
+        "series_count": 7
+      },
+      "false_alarms_per_1000_normal_points": {
+        "mean": 139.43993428886247,
+        "sample_sd": 190.77421070687296,
+        "series_count": 7
+      },
+      "false_alert_events_per_scored_hour": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "median_detection_delay_samples": {
+        "mean": 33.42857142857143,
+        "sample_sd": 33.05856995725991,
+        "series_count": 7
+      },
+      "median_detection_delay_seconds": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "point_average_precision": {
+        "mean": 0.24391859484288805,
+        "sample_sd": 0.10629867318416823,
+        "series_count": 7
+      },
+      "point_f1": {
+        "mean": 0.20754925293648138,
+        "sample_sd": 0.15185390003816268,
+        "series_count": 7
+      },
+      "score_p95_us": {
+        "mean": 8.014228571428568,
+        "sample_sd": 1.4524239400215104,
+        "series_count": 7
+      }
+    },
+    "isolation_forest": {
+      "event_f1": {
+        "mean": 0.1110484042973117,
+        "sample_sd": 0.13600107429871755,
+        "series_count": 7
+      },
+      "event_recall": {
+        "mean": 0.9285714285714286,
+        "sample_sd": 0.18898223650461365,
+        "series_count": 7
+      },
+      "false_alarms_per_1000_normal_points": {
+        "mean": 168.4534602558115,
+        "sample_sd": 215.36921406970268,
+        "series_count": 7
+      },
+      "false_alert_events_per_scored_hour": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "median_detection_delay_samples": {
+        "mean": 80.35714285714286,
+        "sample_sd": 66.32289341152263,
+        "series_count": 7
+      },
+      "median_detection_delay_seconds": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "point_average_precision": {
+        "mean": 0.3270069741082863,
+        "sample_sd": 0.17957479822952446,
+        "series_count": 7
+      },
+      "point_f1": {
+        "mean": 0.2667267242213648,
+        "sample_sd": 0.16803459735504553,
+        "series_count": 7
+      },
+      "score_p95_us": {
+        "mean": 2429.505764285714,
+        "sample_sd": 53.99180490769496,
+        "series_count": 7
+      }
+    },
+    "local_global_mad": {
+      "event_f1": {
+        "mean": 0.1577133459548947,
+        "sample_sd": 0.19545748220841508,
+        "series_count": 7
+      },
+      "event_recall": {
+        "mean": 1.0,
+        "sample_sd": 0.0,
+        "series_count": 7
+      },
+      "false_alarms_per_1000_normal_points": {
+        "mean": 52.249498237901875,
+        "sample_sd": 88.42572028425259,
+        "series_count": 7
+      },
+      "false_alert_events_per_scored_hour": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "median_detection_delay_samples": {
+        "mean": 53.142857142857146,
+        "sample_sd": 53.15599236031177,
+        "series_count": 7
+      },
+      "median_detection_delay_seconds": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "point_average_precision": {
+        "mean": 0.2096857224919058,
+        "sample_sd": 0.07391640155309714,
+        "series_count": 7
+      },
+      "point_f1": {
+        "mean": 0.1086110017343764,
+        "sample_sd": 0.14936975265551272,
+        "series_count": 7
+      },
+      "score_p95_us": {
+        "mean": 90.77661428571426,
+        "sample_sd": 154.9975033435101,
+        "series_count": 7
+      }
+    },
+    "lstm_forecaster": {
+      "event_f1": {
+        "mean": 0.16270628212948865,
+        "sample_sd": 0.2867416893261789,
+        "series_count": 7
+      },
+      "event_recall": {
+        "mean": 1.0,
+        "sample_sd": 0.0,
+        "series_count": 7
+      },
+      "false_alarms_per_1000_normal_points": {
+        "mean": 152.0253529115237,
+        "sample_sd": 233.64893534587927,
+        "series_count": 7
+      },
+      "false_alert_events_per_scored_hour": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "median_detection_delay_samples": {
+        "mean": 25.928571428571427,
+        "sample_sd": 21.276803823703904,
+        "series_count": 7
+      },
+      "median_detection_delay_seconds": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "point_average_precision": {
+        "mean": 0.26178611094189613,
+        "sample_sd": 0.13041917043273024,
+        "series_count": 7
+      },
+      "point_f1": {
+        "mean": 0.24717664502472228,
+        "sample_sd": 0.19870306139923533,
+        "series_count": 7
+      },
+      "score_p95_us": {
+        "mean": 334.315707142857,
+        "sample_sd": 27.512186576488617,
+        "series_count": 7
+      }
+    },
+    "rolling_mad": {
+      "event_f1": {
+        "mean": 0.1293881472694062,
+        "sample_sd": 0.11919901687234659,
+        "series_count": 7
+      },
+      "event_recall": {
+        "mean": 0.9285714285714286,
+        "sample_sd": 0.18898223650461363,
+        "series_count": 7
+      },
+      "false_alarms_per_1000_normal_points": {
+        "mean": 15.715504523613765,
+        "sample_sd": 14.261114385558495,
+        "series_count": 7
+      },
+      "false_alert_events_per_scored_hour": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "median_detection_delay_samples": {
+        "mean": 51.57142857142857,
+        "sample_sd": 47.92044498561181,
+        "series_count": 7
+      },
+      "median_detection_delay_seconds": {
+        "mean": null,
+        "sample_sd": null,
+        "series_count": 0
+      },
+      "point_average_precision": {
+        "mean": 0.15496086334713807,
+        "sample_sd": 0.05500629284575961,
+        "series_count": 7
+      },
+      "point_f1": {
+        "mean": 0.0332345883787493,
+        "sample_sd": 0.011480333079341168,
+        "series_count": 7
+      },
+      "score_p95_us": {
+        "mean": 25.065221428571412,
+        "sample_sd": 5.704638834598918,
+        "series_count": 7
+      }
+    }
+  },
+  "macro_by_source_group": {
+    "realAWSCloudwatch": {
+      "dense_autoencoder": {
+        "event_f1": {
+          "mean": 0.0811082036892922,
+          "sample_sd": 0.06818351591371613,
+          "series_count": 5
+        },
+        "event_recall": {
+          "mean": 0.9,
+          "sample_sd": 0.22360679774997896,
+          "series_count": 5
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 166.62860278469824,
+          "sample_sd": 225.3723554870741,
+          "series_count": 5
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 41.4,
+          "sample_sd": 36.69025756246472,
+          "series_count": 5
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.19562378463457541,
+          "sample_sd": 0.07996042466814435,
+          "series_count": 5
+        },
+        "point_f1": {
+          "mean": 0.16436869932431525,
+          "sample_sd": 0.15903133764458882,
+          "series_count": 5
+        },
+        "score_p95_us": {
+          "mean": 7.321929999999997,
+          "sample_sd": 0.3670500606184382,
+          "series_count": 5
+        }
+      },
+      "isolation_forest": {
+        "event_f1": {
+          "mean": 0.1374601288486877,
+          "sample_sd": 0.15431511712986232,
+          "series_count": 5
+        },
+        "event_recall": {
+          "mean": 0.9,
+          "sample_sd": 0.22360679774997902,
+          "series_count": 5
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 185.5006931276883,
+          "sample_sd": 259.39334219422983,
+          "series_count": 5
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 93.3,
+          "sample_sd": 71.44718328947614,
+          "series_count": 5
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.26047221718867997,
+          "sample_sd": 0.1326587458286408,
+          "series_count": 5
+        },
+        "point_f1": {
+          "mean": 0.2064692886261951,
+          "sample_sd": 0.16181996863974843,
+          "series_count": 5
+        },
+        "score_p95_us": {
+          "mean": 2433.95507,
+          "sample_sd": 54.12641336746546,
+          "series_count": 5
+        }
+      },
+      "local_global_mad": {
+        "event_f1": {
+          "mean": 0.2021858334901813,
+          "sample_sd": 0.21853033884868134,
+          "series_count": 5
+        },
+        "event_recall": {
+          "mean": 1.0,
+          "sample_sd": 0.0,
+          "series_count": 5
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 63.52137715301592,
+          "sample_sd": 105.43061417440441,
+          "series_count": 5
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 57.1,
+          "sample_sd": 59.56970706659552,
+          "series_count": 5
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.2005851037681198,
+          "sample_sd": 0.0858566817761289,
+          "series_count": 5
+        },
+        "point_f1": {
+          "mean": 0.1289216545660085,
+          "sample_sd": 0.176420455192312,
+          "series_count": 5
+        },
+        "score_p95_us": {
+          "mean": 115.18849999999998,
+          "sample_sd": 182.8144470001756,
+          "series_count": 5
+        }
+      },
+      "lstm_forecaster": {
+        "event_f1": {
+          "mean": 0.22307743748889797,
+          "sample_sd": 0.32763355409164724,
+          "series_count": 5
+        },
+        "event_recall": {
+          "mean": 1.0,
+          "sample_sd": 0.0,
+          "series_count": 5
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 185.96096288374088,
+          "sample_sd": 277.15710041253067,
+          "series_count": 5
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 30.3,
+          "sample_sd": 23.89456005035456,
+          "series_count": 5
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.2000166401568729,
+          "sample_sd": 0.0808181425240086,
+          "series_count": 5
+        },
+        "point_f1": {
+          "mean": 0.16906020488477355,
+          "sample_sd": 0.15914754976970497,
+          "series_count": 5
+        },
+        "score_p95_us": {
+          "mean": 335.36399999999986,
+          "sample_sd": 33.44158394325462,
+          "series_count": 5
+        }
+      },
+      "rolling_mad": {
+        "event_f1": {
+          "mean": 0.1623212419764144,
+          "sample_sd": 0.1252697601078654,
+          "series_count": 5
+        },
+        "event_recall": {
+          "mean": 0.9,
+          "sample_sd": 0.22360679774997896,
+          "series_count": 5
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 13.271989545826944,
+          "sample_sd": 15.596744400457405,
+          "series_count": 5
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 54.9,
+          "sample_sd": 52.676370414067065,
+          "series_count": 5
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.16845334575004517,
+          "sample_sd": 0.060560204246319034,
+          "series_count": 5
+        },
+        "point_f1": {
+          "mean": 0.0374259268869595,
+          "sample_sd": 0.010828032152702186,
+          "series_count": 5
+        },
+        "score_p95_us": {
+          "mean": 22.89670999999999,
+          "sample_sd": 0.6902983307961835,
+          "series_count": 5
+        }
+      }
+    },
+    "realKnownCause": {
+      "dense_autoencoder": {
+        "event_f1": {
+          "mean": 0.010213675213675215,
+          "sample_sd": 0.00973027280094309,
+          "series_count": 2
+        },
+        "event_recall": {
+          "mean": 1.0,
+          "sample_sd": 0.0,
+          "series_count": 2
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 71.468263049273,
+          "sample_sd": 47.55615311109484,
+          "series_count": 2
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 13.5,
+          "sample_sd": 7.7781745930520225,
+          "series_count": 2
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.36465562036366955,
+          "sample_sd": 0.037482894009819086,
+          "series_count": 2
+        },
+        "point_f1": {
+          "mean": 0.3155006369668968,
+          "sample_sd": 0.06755718058994742,
+          "series_count": 2
+        },
+        "score_p95_us": {
+          "mean": 9.744974999999991,
+          "sample_sd": 1.931568238828229,
+          "series_count": 2
+        }
+      },
+      "isolation_forest": {
+        "event_f1": {
+          "mean": 0.04501909291887184,
+          "sample_sd": 0.059308480608666,
+          "series_count": 2
+        },
+        "event_recall": {
+          "mean": 1.0,
+          "sample_sd": 0.0,
+          "series_count": 2
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 125.83537807611953,
+          "sample_sd": 63.86018881077129,
+          "series_count": 2
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 48.0,
+          "sample_sd": 55.154328932550705,
+          "series_count": 2
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.4933438664073019,
+          "sample_sd": 0.21358601242729053,
+          "series_count": 2
+        },
+        "point_f1": {
+          "mean": 0.417370313209289,
+          "sample_sd": 0.03360315340115588,
+          "series_count": 2
+        },
+        "score_p95_us": {
+          "mean": 2418.3824999999997,
+          "sample_sd": 73.65853557874344,
+          "series_count": 2
+        }
+      },
+      "local_global_mad": {
+        "event_f1": {
+          "mean": 0.046532127116678264,
+          "sample_sd": 0.05990150695646652,
+          "series_count": 2
+        },
+        "event_recall": {
+          "mean": 1.0,
+          "sample_sd": 0.0,
+          "series_count": 2
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 24.06980095011675,
+          "sample_sd": 15.123606584323692,
+          "series_count": 2
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 43.25,
+          "sample_sd": 49.8510280736516,
+          "series_count": 2
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.23243726930137087,
+          "sample_sd": 0.04297621689605974,
+          "series_count": 2
+        },
+        "point_f1": {
+          "mean": 0.05783436965529622,
+          "sample_sd": 0.046390561392810246,
+          "series_count": 2
+        },
+        "score_p95_us": {
+          "mean": 29.746899999999997,
+          "sample_sd": 5.649358917611808,
+          "series_count": 2
+        }
+      },
+      "lstm_forecaster": {
+        "event_f1": {
+          "mean": 0.011778393730965337,
+          "sample_sd": 0.012959873798156071,
+          "series_count": 2
+        },
+        "event_recall": {
+          "mean": 1.0,
+          "sample_sd": 0.0,
+          "series_count": 2
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 67.18632798098072,
+          "sample_sd": 11.544187714516255,
+          "series_count": 2
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 15.0,
+          "sample_sd": 9.899494936611665,
+          "series_count": 2
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.4162097879044542,
+          "sample_sd": 0.09569738677447351,
+          "series_count": 2
+        },
+        "point_f1": {
+          "mean": 0.4424677453745941,
+          "sample_sd": 0.16969841016741577,
+          "series_count": 2
+        },
+        "score_p95_us": {
+          "mean": 331.69497499999994,
+          "sample_sd": 6.995230609583202,
+          "series_count": 2
+        }
+      },
+      "rolling_mad": {
+        "event_f1": {
+          "mean": 0.0470554105018857,
+          "sample_sd": 0.05916147249614166,
+          "series_count": 2
+        },
+        "event_recall": {
+          "mean": 1.0,
+          "sample_sd": 0.0,
+          "series_count": 2
+        },
+        "false_alarms_per_1000_normal_points": {
+          "mean": 21.824291968080825,
+          "sample_sd": 11.947977327497881,
+          "series_count": 2
+        },
+        "false_alert_events_per_scored_hour": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "median_detection_delay_samples": {
+          "mean": 43.25,
+          "sample_sd": 49.8510280736516,
+          "series_count": 2
+        },
+        "median_detection_delay_seconds": {
+          "mean": null,
+          "sample_sd": null,
+          "series_count": 0
+        },
+        "point_average_precision": {
+          "mean": 0.12122965733987028,
+          "sample_sd": 0.017267780343866113,
+          "series_count": 2
+        },
+        "point_f1": {
+          "mean": 0.022756242108223804,
+          "sample_sd": 0.003791449708723773,
+          "series_count": 2
+        },
+        "score_p95_us": {
+          "mean": 30.48649999999997,
+          "sample_sd": 10.5384366240918,
+          "series_count": 2
+        }
+      }
+    }
+  },
+  "per_series": [
+    {
+      "calibration_windows": 237,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 1,
+      "first_scored_test_index": 1023,
+      "fit_end": 756,
+      "fit_windows": 741,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 94,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            16,
+            2
+          ],
+          "event_f1": 0.041666666666666664,
+          "event_precision": 0.02127659574468085,
+          "event_recall": 1.0,
+          "false_alarm_events": 92,
+          "false_alarms_per_1000_normal_points": 29.15228231683928,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.004917779,
+          "fn": 379,
+          "fp": 76,
+          "median_detection_delay_samples": 9.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.15463611504737895,
+          "point_f1": 0.09181636726546906,
+          "point_false_alarm_rate": 0.02915228231683928,
+          "point_precision": 0.23232323232323232,
+          "point_recall": 0.05721393034825871,
+          "point_roc_auc": 0.5227735507350093,
+          "score_p50_us": 6.715,
+          "score_p95_us": 7.862599999999997,
+          "threshold": 0.6165021969230781,
+          "timed_single_windows": 30,
+          "tn": 2531,
+          "tp": 23,
+          "true_events": 2
+        },
+        "isolation_forest": {
+          "alert_events": 41,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            92
+          ],
+          "event_f1": 0.046511627906976744,
+          "event_precision": 0.024390243902439025,
+          "event_recall": 0.5,
+          "false_alarm_events": 40,
+          "false_alarms_per_1000_normal_points": 20.32988108937476,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.041101375,
+          "fn": 389,
+          "fp": 53,
+          "median_detection_delay_samples": 92.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.16207519523693173,
+          "point_f1": 0.05555555555555555,
+          "point_false_alarm_rate": 0.02032988108937476,
+          "point_precision": 0.19696969696969696,
+          "point_recall": 0.03233830845771144,
+          "point_roc_auc": 0.5162984463948,
+          "score_p50_us": 2121.042,
+          "score_p95_us": 2404.0890999999997,
+          "threshold": 0.47520497560676606,
+          "timed_single_windows": 30,
+          "tn": 2554,
+          "tp": 13,
+          "true_events": 2
+        },
+        "local_global_mad": {
+          "alert_events": 31,
+          "calibration_observed_rate": 0.004219409282700422,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            8,
+            0
+          ],
+          "event_f1": 0.12121212121212122,
+          "event_precision": 0.06451612903225806,
+          "event_recall": 1.0,
+          "false_alarm_events": 29,
+          "false_alarms_per_1000_normal_points": 8.438818565400844,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 5.2278e-05,
+          "fn": 392,
+          "fp": 22,
+          "median_detection_delay_samples": 4.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.13956485275955785,
+          "point_f1": 0.04608294930875576,
+          "point_false_alarm_rate": 0.008438818565400843,
+          "point_precision": 0.3125,
+          "point_recall": 0.024875621890547265,
+          "point_roc_auc": 0.4977443049424912,
+          "score_p50_us": 23.414,
+          "score_p95_us": 36.32624999999995,
+          "threshold": 5.0358283613554615,
+          "timed_single_windows": 30,
+          "tn": 2585,
+          "tp": 10,
+          "true_events": 2
+        },
+        "lstm_forecaster": {
+          "alert_events": 44,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            87,
+            8
+          ],
+          "event_f1": 0.08695652173913043,
+          "event_precision": 0.045454545454545456,
+          "event_recall": 1.0,
+          "false_alarm_events": 42,
+          "false_alarms_per_1000_normal_points": 13.80897583429229,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.081095667,
+          "fn": 390,
+          "fp": 36,
+          "median_detection_delay_samples": 47.5,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.15046557594696125,
+          "point_f1": 0.05333333333333334,
+          "point_false_alarm_rate": 0.01380897583429229,
+          "point_precision": 0.25,
+          "point_recall": 0.029850746268656716,
+          "point_roc_auc": 0.5279022990150896,
+          "score_p50_us": 262.9655,
+          "score_p95_us": 361.9220499999998,
+          "threshold": 0.7794746459600318,
+          "timed_single_windows": 30,
+          "tn": 2571,
+          "tp": 12,
+          "true_events": 2
+        },
+        "rolling_mad": {
+          "alert_events": 31,
+          "calibration_observed_rate": 0.004219409282700422,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            8,
+            0
+          ],
+          "event_f1": 0.12121212121212122,
+          "event_precision": 0.06451612903225806,
+          "event_recall": 1.0,
+          "false_alarm_events": 29,
+          "false_alarms_per_1000_normal_points": 8.438818565400844,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 1.873e-06,
+          "fn": 392,
+          "fp": 22,
+          "median_detection_delay_samples": 4.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.1403896938622607,
+          "point_f1": 0.04608294930875576,
+          "point_false_alarm_rate": 0.008438818565400843,
+          "point_precision": 0.3125,
+          "point_recall": 0.024875621890547265,
+          "point_roc_auc": 0.5015204949552201,
+          "score_p50_us": 19.549,
+          "score_p95_us": 23.121099999999995,
+          "threshold": 5.0358283613554615,
+          "timed_single_windows": 30,
+          "tn": 2585,
+          "tp": 10,
+          "true_events": 2
+        }
+      },
+      "sample_interval_seconds": null,
+      "samples": 4032,
+      "series": "realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv",
+      "test_windows": 3009,
+      "train_end": 1008,
+      "unscored_test_prefix": 15
+    },
+    {
+      "calibration_windows": 237,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 1,
+      "first_scored_test_index": 1023,
+      "fit_end": 756,
+      "fit_windows": 741,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 75,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            52,
+            35
+          ],
+          "event_f1": 0.05194805194805195,
+          "event_precision": 0.02666666666666667,
+          "event_recall": 1.0,
+          "false_alarm_events": 73,
+          "false_alarms_per_1000_normal_points": 21.480629075565783,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.00478341,
+          "fn": 381,
+          "fp": 56,
+          "median_detection_delay_samples": 43.5,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.18329314535910868,
+          "point_f1": 0.08768267223382047,
+          "point_false_alarm_rate": 0.021480629075565784,
+          "point_precision": 0.2727272727272727,
+          "point_recall": 0.05223880597014925,
+          "point_roc_auc": 0.566135566891282,
+          "score_p50_us": 6.645,
+          "score_p95_us": 7.195999999999999,
+          "threshold": 3.747190638109309,
+          "timed_single_windows": 30,
+          "tn": 2551,
+          "tp": 21,
+          "true_events": 2
+        },
+        "isolation_forest": {
+          "alert_events": 46,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            106,
+            105
+          ],
+          "event_f1": 0.08333333333333333,
+          "event_precision": 0.043478260869565216,
+          "event_recall": 1.0,
+          "false_alarm_events": 44,
+          "false_alarms_per_1000_normal_points": 34.13885692366705,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.041455522,
+          "fn": 315,
+          "fp": 89,
+          "median_detection_delay_samples": 105.5,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.3399020149325417,
+          "point_f1": 0.30103806228373703,
+          "point_false_alarm_rate": 0.03413885692366705,
+          "point_precision": 0.4943181818181818,
+          "point_recall": 0.21641791044776118,
+          "point_roc_auc": 0.6024547382000621,
+          "score_p50_us": 2148.4435000000003,
+          "score_p95_us": 2506.47045,
+          "threshold": 0.46966475157830356,
+          "timed_single_windows": 30,
+          "tn": 2518,
+          "tp": 87,
+          "true_events": 2
+        },
+        "local_global_mad": {
+          "alert_events": 67,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            58,
+            105
+          ],
+          "event_f1": 0.057971014492753624,
+          "event_precision": 0.029850746268656716,
+          "event_recall": 1.0,
+          "false_alarm_events": 65,
+          "false_alarms_per_1000_normal_points": 19.56271576524741,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 5.6745e-05,
+          "fn": 386,
+          "fp": 51,
+          "median_detection_delay_samples": 81.5,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.17609410349602356,
+          "point_f1": 0.06823027718550106,
+          "point_false_alarm_rate": 0.019562715765247412,
+          "point_precision": 0.23880597014925373,
+          "point_recall": 0.03980099502487562,
+          "point_roc_auc": 0.5647281429446553,
+          "score_p50_us": 22.823500000000003,
+          "score_p95_us": 24.543,
+          "threshold": 5.6849935441598625,
+          "timed_single_windows": 30,
+          "tn": 2556,
+          "tp": 16,
+          "true_events": 2
+        },
+        "lstm_forecaster": {
+          "alert_events": 74,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            39,
+            65
+          ],
+          "event_f1": 0.05263157894736842,
+          "event_precision": 0.02702702702702703,
+          "event_recall": 1.0,
+          "false_alarm_events": 72,
+          "false_alarms_per_1000_normal_points": 19.179133103183737,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.083144621,
+          "fn": 375,
+          "fp": 50,
+          "median_detection_delay_samples": 52.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.18615946594206328,
+          "point_f1": 0.1127348643006263,
+          "point_false_alarm_rate": 0.019179133103183737,
+          "point_precision": 0.35064935064935066,
+          "point_recall": 0.06716417910447761,
+          "point_roc_auc": 0.5552616663517853,
+          "score_p50_us": 261.86400000000003,
+          "score_p95_us": 346.1830999999999,
+          "threshold": 4.574911704881582,
+          "timed_single_windows": 30,
+          "tn": 2557,
+          "tp": 27,
+          "true_events": 2
+        },
+        "rolling_mad": {
+          "alert_events": 56,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            58,
+            173
+          ],
+          "event_f1": 0.06896551724137931,
+          "event_precision": 0.03571428571428571,
+          "event_recall": 1.0,
+          "false_alarm_events": 54,
+          "false_alarms_per_1000_normal_points": 18.411967779056386,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 1.723e-06,
+          "fn": 394,
+          "fp": 48,
+          "median_detection_delay_samples": 115.5,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.14387370587493303,
+          "point_f1": 0.034934497816593885,
+          "point_false_alarm_rate": 0.018411967779056387,
+          "point_precision": 0.14285714285714285,
+          "point_recall": 0.01990049751243781,
+          "point_roc_auc": 0.5065538246626476,
+          "score_p50_us": 19.744500000000002,
+          "score_p95_us": 23.64929999999999,
+          "threshold": 5.6849935441598625,
+          "timed_single_windows": 30,
+          "tn": 2559,
+          "tp": 8,
+          "true_events": 2
+        }
+      },
+      "sample_interval_seconds": null,
+      "samples": 4032,
+      "series": "realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv",
+      "test_windows": 3009,
+      "train_end": 1008,
+      "unscored_test_prefix": 15
+    },
+    {
+      "calibration_windows": 237,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 1,
+      "first_scored_test_index": 1023,
+      "fit_end": 756,
+      "fit_windows": 741,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 319,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            23,
+            0
+          ],
+          "event_f1": 0.012461059190031152,
+          "event_precision": 0.006269592476489028,
+          "event_recall": 1.0,
+          "false_alarm_events": 317,
+          "false_alarms_per_1000_normal_points": 526.2754123513618,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.005065018,
+          "fn": 266,
+          "fp": 1372,
+          "median_detection_delay_samples": 11.5,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.10877488888102417,
+          "point_f1": 0.1424083769633508,
+          "point_false_alarm_rate": 0.5262754123513618,
+          "point_precision": 0.09018567639257294,
+          "point_recall": 0.3383084577114428,
+          "point_roc_auc": 0.35865074321526236,
+          "score_p50_us": 6.62,
+          "score_p95_us": 7.005999999999999,
+          "threshold": 2.427027082708024,
+          "timed_single_windows": 30,
+          "tn": 1235,
+          "tp": 136,
+          "true_events": 2
+        },
+        "isolation_forest": {
+          "alert_events": 272,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            100,
+            18
+          ],
+          "event_f1": 0.014598540145985401,
+          "event_precision": 0.007352941176470588,
+          "event_recall": 1.0,
+          "false_alarm_events": 270,
+          "false_alarms_per_1000_normal_points": 608.7456846950518,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.041762229,
+          "fn": 253,
+          "fp": 1587,
+          "median_detection_delay_samples": 59.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.09250288521214134,
+          "point_f1": 0.13938260056127222,
+          "point_false_alarm_rate": 0.6087456846950517,
+          "point_precision": 0.0858294930875576,
+          "point_recall": 0.3706467661691542,
+          "point_roc_auc": 0.3016515046554722,
+          "score_p50_us": 2170.8165,
+          "score_p95_us": 2422.5212500000002,
+          "threshold": 0.5261225533634343,
+          "timed_single_windows": 30,
+          "tn": 1020,
+          "tp": 149,
+          "true_events": 2
+        },
+        "local_global_mad": {
+          "alert_events": 103,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            100,
+            6
+          ],
+          "event_f1": 0.0380952380952381,
+          "event_precision": 0.019417475728155338,
+          "event_recall": 1.0,
+          "false_alarm_events": 101,
+          "false_alarms_per_1000_normal_points": 37.9746835443038,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 5.8728e-05,
+          "fn": 391,
+          "fp": 99,
+          "median_detection_delay_samples": 53.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.11140698782752775,
+          "point_f1": 0.04296875,
+          "point_false_alarm_rate": 0.0379746835443038,
+          "point_precision": 0.1,
+          "point_recall": 0.02736318407960199,
+          "point_roc_auc": 0.3975810437646825,
+          "score_p50_us": 22.813499999999998,
+          "score_p95_us": 34.55134999999995,
+          "threshold": 3.1669045460263905,
+          "timed_single_windows": 30,
+          "tn": 2508,
+          "tp": 11,
+          "true_events": 2
+        },
+        "lstm_forecaster": {
+          "alert_events": 436,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            2,
+            0
+          ],
+          "event_f1": 0.0091324200913242,
+          "event_precision": 0.0045871559633027525,
+          "event_recall": 1.0,
+          "false_alarm_events": 434,
+          "false_alarms_per_1000_normal_points": 645.9532029152282,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.083391288,
+          "fn": 236,
+          "fp": 1684,
+          "median_detection_delay_samples": 1.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.11722805349691631,
+          "point_f1": 0.14742451154529307,
+          "point_false_alarm_rate": 0.6459532029152283,
+          "point_precision": 0.08972972972972973,
+          "point_recall": 0.4129353233830846,
+          "point_roc_auc": 0.3382741070252878,
+          "score_p50_us": 274.8085,
+          "score_p95_us": 343.2154999999999,
+          "threshold": 2.6982965111980484,
+          "timed_single_windows": 30,
+          "tn": 923,
+          "tp": 166,
+          "true_events": 2
+        },
+        "rolling_mad": {
+          "alert_events": 103,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            100,
+            6
+          ],
+          "event_f1": 0.0380952380952381,
+          "event_precision": 0.019417475728155338,
+          "event_recall": 1.0,
+          "false_alarm_events": 101,
+          "false_alarms_per_1000_normal_points": 37.9746835443038,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 1.081e-06,
+          "fn": 391,
+          "fp": 99,
+          "median_detection_delay_samples": 53.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.12982512137278912,
+          "point_f1": 0.04296875,
+          "point_false_alarm_rate": 0.0379746835443038,
+          "point_precision": 0.1,
+          "point_recall": 0.02736318407960199,
+          "point_roc_auc": 0.4989274952433842,
+          "score_p50_us": 19.825,
+          "score_p95_us": 21.899599999999996,
+          "threshold": 3.1669045460263905,
+          "timed_single_windows": 30,
+          "tn": 2508,
+          "tp": 11,
+          "true_events": 2
+        }
+      },
+      "sample_interval_seconds": null,
+      "samples": 4032,
+      "series": "realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv",
+      "test_windows": 3009,
+      "train_end": 1008,
+      "unscored_test_prefix": 15
+    },
+    {
+      "calibration_windows": 237,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 1,
+      "first_scored_test_index": 1023,
+      "fit_end": 756,
+      "fit_windows": 741,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 16,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            43
+          ],
+          "event_f1": 0.11764705882352941,
+          "event_precision": 0.0625,
+          "event_recall": 1.0,
+          "false_alarm_events": 15,
+          "false_alarms_per_1000_normal_points": 3.837298541826554,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.005016576,
+          "fn": 391,
+          "fp": 10,
+          "median_detection_delay_samples": 43.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.20924283606898839,
+          "point_f1": 0.05647058823529412,
+          "point_false_alarm_rate": 0.003837298541826554,
+          "point_precision": 0.5454545454545454,
+          "point_recall": 0.02977667493796526,
+          "point_roc_auc": 0.40746778287936414,
+          "score_p50_us": 6.655,
+          "score_p95_us": 7.5235499999999975,
+          "threshold": 2.337136955973187,
+          "timed_single_windows": 30,
+          "tn": 2596,
+          "tp": 12,
+          "true_events": 1
+        },
+        "isolation_forest": {
+          "alert_events": 4,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            202
+          ],
+          "event_f1": 0.4,
+          "event_precision": 0.25,
+          "event_recall": 1.0,
+          "false_alarm_events": 3,
+          "false_alarms_per_1000_normal_points": 1.5349194167306217,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.041577083,
+          "fn": 383,
+          "fp": 4,
+          "median_detection_delay_samples": 202.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.419955532117272,
+          "point_f1": 0.0936768149882904,
+          "point_false_alarm_rate": 0.0015349194167306216,
+          "point_precision": 0.8333333333333334,
+          "point_recall": 0.04962779156327544,
+          "point_roc_auc": 0.812781727222348,
+          "score_p50_us": 2255.197,
+          "score_p95_us": 2468.09805,
+          "threshold": 0.5149812951797106,
+          "timed_single_windows": 30,
+          "tn": 2602,
+          "tp": 20,
+          "true_events": 1
+        },
+        "local_global_mad": {
+          "alert_events": 8,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            2
+          ],
+          "event_f1": 0.2222222222222222,
+          "event_precision": 0.125,
+          "event_recall": 1.0,
+          "false_alarm_events": 7,
+          "false_alarms_per_1000_normal_points": 1.1511895625479662,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 5.353e-05,
+          "fn": 394,
+          "fp": 3,
+          "median_detection_delay_samples": 2.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.25669458910692317,
+          "point_f1": 0.043373493975903614,
+          "point_false_alarm_rate": 0.0011511895625479663,
+          "point_precision": 0.75,
+          "point_recall": 0.022332506203473945,
+          "point_roc_auc": 0.5335187551536918,
+          "score_p50_us": 22.944000000000003,
+          "score_p95_us": 38.44414999999994,
+          "threshold": 17.751098162278534,
+          "timed_single_windows": 30,
+          "tn": 2603,
+          "tp": 9,
+          "true_events": 1
+        },
+        "lstm_forecaster": {
+          "alert_events": 11,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            43
+          ],
+          "event_f1": 0.16666666666666666,
+          "event_precision": 0.09090909090909091,
+          "event_recall": 1.0,
+          "false_alarm_events": 10,
+          "false_alarms_per_1000_normal_points": 1.1511895625479662,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.082528786,
+          "fn": 385,
+          "fp": 3,
+          "median_detection_delay_samples": 43.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.21862535877000902,
+          "point_f1": 0.08490566037735849,
+          "point_false_alarm_rate": 0.0011511895625479663,
+          "point_precision": 0.8571428571428571,
+          "point_recall": 0.04466501240694789,
+          "point_roc_auc": 0.33601499879072727,
+          "score_p50_us": 261.62350000000004,
+          "score_p95_us": 276.9271,
+          "threshold": 3.504388874269568,
+          "timed_single_windows": 30,
+          "tn": 2603,
+          "tp": 18,
+          "true_events": 1
+        },
+        "rolling_mad": {
+          "alert_events": 7,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            2
+          ],
+          "event_f1": 0.25,
+          "event_precision": 0.14285714285714285,
+          "event_recall": 1.0,
+          "false_alarm_events": 6,
+          "false_alarms_per_1000_normal_points": 0.3837298541826554,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 9.72e-07,
+          "fn": 394,
+          "fp": 1,
+          "median_detection_delay_samples": 2.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.2758185196279592,
+          "point_f1": 0.043583535108958835,
+          "point_false_alarm_rate": 0.0003837298541826554,
+          "point_precision": 0.9,
+          "point_recall": 0.022332506203473945,
+          "point_roc_auc": 0.6588674922730328,
+          "score_p50_us": 19.9,
+          "score_p95_us": 23.29074999999999,
+          "threshold": 17.731066047693176,
+          "timed_single_windows": 30,
+          "tn": 2605,
+          "tp": 9,
+          "true_events": 1
+        }
+      },
+      "sample_interval_seconds": null,
+      "samples": 4032,
+      "series": "realAWSCloudwatch/ec2_network_in_257a54.csv",
+      "test_windows": 3009,
+      "train_end": 1008,
+      "unscored_test_prefix": 15
+    },
+    {
+      "calibration_windows": 237,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 1,
+      "first_scored_test_index": 1023,
+      "fit_end": 756,
+      "fit_windows": 741,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 9,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            100
+          ],
+          "event_f1": 0.18181818181818182,
+          "event_precision": 0.1111111111111111,
+          "event_recall": 0.5,
+          "false_alarm_events": 8,
+          "false_alarms_per_1000_normal_points": 252.39739163789795,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.004842457,
+          "fn": 100,
+          "fp": 658,
+          "median_detection_delay_samples": 100.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.3221719378163768,
+          "point_f1": 0.4434654919236417,
+          "point_false_alarm_rate": 0.252397391637898,
+          "point_precision": 0.3145833333333333,
+          "point_recall": 0.7512437810945274,
+          "point_roc_auc": 0.7654344312194303,
+          "score_p50_us": 6.675,
+          "score_p95_us": 7.0215,
+          "threshold": 9.06901262346902,
+          "timed_single_windows": 30,
+          "tn": 1949,
+          "tp": 302,
+          "true_events": 2
+        },
+        "isolation_forest": {
+          "alert_events": 26,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            16,
+            0
+          ],
+          "event_f1": 0.14285714285714285,
+          "event_precision": 0.07692307692307693,
+          "event_recall": 1.0,
+          "false_alarm_events": 24,
+          "false_alarms_per_1000_normal_points": 262.7541235136172,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.043984741,
+          "fn": 93,
+          "fp": 685,
+          "median_detection_delay_samples": 8.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.2879254584445129,
+          "point_f1": 0.44269340974212035,
+          "point_false_alarm_rate": 0.2627541235136172,
+          "point_precision": 0.31086519114688127,
+          "point_recall": 0.7686567164179104,
+          "point_roc_auc": 0.7773598444295592,
+          "score_p50_us": 2161.763,
+          "score_p95_us": 2368.5965,
+          "threshold": 0.4624582784752616,
+          "timed_single_windows": 30,
+          "tn": 1922,
+          "tp": 309,
+          "true_events": 2
+        },
+        "local_global_mad": {
+          "alert_events": 5,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            100,
+            190
+          ],
+          "event_f1": 0.5714285714285714,
+          "event_precision": 0.4,
+          "event_recall": 1.0,
+          "false_alarm_events": 3,
+          "false_alarms_per_1000_normal_points": 250.47947832757959,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.000120408,
+          "fn": 101,
+          "fp": 653,
+          "median_detection_delay_samples": 145.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.3191649856505667,
+          "point_f1": 0.443952802359882,
+          "point_false_alarm_rate": 0.2504794783275796,
+          "point_precision": 0.31551362683438156,
+          "point_recall": 0.7487562189054726,
+          "point_roc_auc": 0.7618156818515784,
+          "score_p50_us": 23.77,
+          "score_p95_us": 442.07775,
+          "threshold": 18.47851580284022,
+          "timed_single_windows": 30,
+          "tn": 1954,
+          "tp": 301,
+          "true_events": 2
+        },
+        "lstm_forecaster": {
+          "alert_events": 3,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            16,
+            0
+          ],
+          "event_f1": 0.8,
+          "event_precision": 0.6666666666666666,
+          "event_recall": 1.0,
+          "false_alarm_events": 1,
+          "false_alarms_per_1000_normal_points": 249.71231300345224,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.081229696,
+          "fn": 99,
+          "fp": 651,
+          "median_detection_delay_samples": 8.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.32760474662841466,
+          "point_f1": 0.4469026548672566,
+          "point_false_alarm_rate": 0.24971231300345226,
+          "point_precision": 0.31761006289308175,
+          "point_recall": 0.753731343283582,
+          "point_roc_auc": 0.7608743776323599,
+          "score_p50_us": 271.09299999999996,
+          "score_p95_us": 348.5722499999998,
+          "threshold": 12.975535212040949,
+          "timed_single_windows": 30,
+          "tn": 1956,
+          "tp": 303,
+          "true_events": 2
+        },
+        "rolling_mad": {
+          "alert_events": 4,
+          "calibration_observed_rate": 0.008438818565400843,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            100
+          ],
+          "event_f1": 0.3333333333333333,
+          "event_precision": 0.25,
+          "event_recall": 0.5,
+          "false_alarm_events": 3,
+          "false_alarms_per_1000_normal_points": 1.1507479861910241,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 8.21e-07,
+          "fn": 398,
+          "fp": 3,
+          "median_detection_delay_samples": 100.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.1523596880122839,
+          "point_f1": 0.019559902200488997,
+          "point_false_alarm_rate": 0.0011507479861910242,
+          "point_precision": 0.5714285714285714,
+          "point_recall": 0.009950248756218905,
+          "point_roc_auc": 0.5299895802918663,
+          "score_p50_us": 19.9645,
+          "score_p95_us": 22.52279999999999,
+          "threshold": 18.47851580284022,
+          "timed_single_windows": 30,
+          "tn": 2604,
+          "tp": 4,
+          "true_events": 2
+        }
+      },
+      "sample_interval_seconds": null,
+      "samples": 4032,
+      "series": "realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv",
+      "test_windows": 3009,
+      "train_end": 1008,
+      "unscored_test_prefix": 15
+    },
+    {
+      "calibration_windows": 439,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 1,
+      "first_scored_test_index": 1831,
+      "fit_end": 1362,
+      "fit_windows": 1347,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 232,
+          "calibration_observed_rate": 0.009111617312072893,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            0,
+            38
+          ],
+          "event_f1": 0.017094017094017096,
+          "event_precision": 0.008620689655172414,
+          "event_recall": 1.0,
+          "false_alarm_events": 230,
+          "false_alarms_per_1000_normal_points": 105.09554140127389,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.008835492,
+          "fn": 455,
+          "fp": 495,
+          "median_detection_delay_samples": 19.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.39116002889650925,
+          "point_f1": 0.3632707774798928,
+          "point_false_alarm_rate": 0.10509554140127389,
+          "point_precision": 0.3537859007832898,
+          "point_recall": 0.37327823691460055,
+          "point_roc_auc": 0.7074643364741802,
+          "score_p50_us": 6.695,
+          "score_p95_us": 11.110799999999989,
+          "threshold": 1.1434263164234113,
+          "timed_single_windows": 30,
+          "tn": 4215,
+          "tp": 271,
+          "true_events": 2
+        },
+        "isolation_forest": {
+          "alert_events": 44,
+          "calibration_observed_rate": 0.009111617312072893,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            0,
+            174
+          ],
+          "event_f1": 0.08695652173913043,
+          "event_precision": 0.045454545454545456,
+          "event_recall": 1.0,
+          "false_alarm_events": 42,
+          "false_alarms_per_1000_normal_points": 80.67940552016985,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.042643588,
+          "fn": 455,
+          "fp": 380,
+          "median_detection_delay_samples": 87.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.3423157486533705,
+          "point_f1": 0.3936092955700799,
+          "point_false_alarm_rate": 0.08067940552016985,
+          "point_precision": 0.4162826420890937,
+          "point_recall": 0.37327823691460055,
+          "point_roc_auc": 0.7243130494288572,
+          "score_p50_us": 2216.835,
+          "score_p95_us": 2470.46695,
+          "threshold": 0.6813036668622118,
+          "timed_single_windows": 30,
+          "tn": 4330,
+          "tp": 271,
+          "true_events": 2
+        },
+        "local_global_mad": {
+          "alert_events": 43,
+          "calibration_observed_rate": 0.009111617312072893,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            110,
+            47
+          ],
+          "event_f1": 0.08888888888888889,
+          "event_precision": 0.046511627906976744,
+          "event_recall": 1.0,
+          "false_alarm_events": 41,
+          "false_alarms_per_1000_normal_points": 13.375796178343949,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 5.8257e-05,
+          "fn": 716,
+          "fp": 63,
+          "median_detection_delay_samples": 78.5,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.20204849490442314,
+          "point_f1": 0.025031289111389236,
+          "point_false_alarm_rate": 0.01337579617834395,
+          "point_precision": 0.136986301369863,
+          "point_recall": 0.013774104683195593,
+          "point_roc_auc": 0.6526217589911858,
+          "score_p50_us": 23.02,
+          "score_p95_us": 25.75219999999999,
+          "threshold": 4.59099442227084,
+          "timed_single_windows": 30,
+          "tn": 4647,
+          "tp": 10,
+          "true_events": 2
+        },
+        "lstm_forecaster": {
+          "alert_events": 189,
+          "calibration_observed_rate": 0.009111617312072893,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            0,
+            44
+          ],
+          "event_f1": 0.020942408376963352,
+          "event_precision": 0.010582010582010581,
+          "event_recall": 1.0,
+          "false_alarm_events": 187,
+          "false_alarms_per_1000_normal_points": 59.02335456475584,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.15008476,
+          "fn": 533,
+          "fp": 278,
+          "median_detection_delay_samples": 22.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.34854151677439216,
+          "point_f1": 0.32247284878863824,
+          "point_false_alarm_rate": 0.05902335456475584,
+          "point_precision": 0.40976645435244163,
+          "point_recall": 0.26584022038567495,
+          "point_roc_auc": 0.6852991408000093,
+          "score_p50_us": 263.131,
+          "score_p95_us": 326.74859999999995,
+          "threshold": 0.6377210623163687,
+          "timed_single_windows": 30,
+          "tn": 4432,
+          "tp": 193,
+          "true_events": 2
+        },
+        "rolling_mad": {
+          "alert_events": 43,
+          "calibration_observed_rate": 0.009111617312072893,
+          "detected_events": 2,
+          "detection_delays_samples": [
+            110,
+            47
+          ],
+          "event_f1": 0.08888888888888889,
+          "event_precision": 0.046511627906976744,
+          "event_recall": 1.0,
+          "false_alarm_events": 41,
+          "false_alarms_per_1000_normal_points": 13.375796178343949,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 9.01e-07,
+          "fn": 718,
+          "fp": 63,
+          "median_detection_delay_samples": 78.5,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.13343982191705778,
+          "point_f1": 0.020075282308657464,
+          "point_false_alarm_rate": 0.01337579617834395,
+          "point_precision": 0.11267605633802817,
+          "point_recall": 0.011019283746556474,
+          "point_roc_auc": 0.5000239803945652,
+          "score_p50_us": 19.8095,
+          "score_p95_us": 23.03469999999999,
+          "threshold": 4.59099442227084,
+          "timed_single_windows": 30,
+          "tn": 4647,
+          "tp": 8,
+          "true_events": 2
+        }
+      },
+      "sample_interval_seconds": null,
+      "samples": 7267,
+      "series": "realKnownCause/ambient_temperature_system_failure.csv",
+      "test_windows": 5436,
+      "train_end": 1816,
+      "unscored_test_prefix": 15
+    },
+    {
+      "calibration_windows": 1113,
+      "excluded_anomalous_test_prefix_points": 0,
+      "features": 1,
+      "first_scored_test_index": 4527,
+      "fit_end": 3384,
+      "fit_windows": 3369,
+      "models": {
+        "dense_autoencoder": {
+          "alert_events": 599,
+          "calibration_observed_rate": 0.009883198562443846,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            8
+          ],
+          "event_f1": 0.0033333333333333335,
+          "event_precision": 0.001669449081803005,
+          "event_recall": 1.0,
+          "false_alarm_events": 598,
+          "false_alarms_per_1000_normal_points": 37.84098469727212,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.021632071,
+          "fn": 1197,
+          "fp": 455,
+          "median_detection_delay_samples": 8.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.33815121183082986,
+          "point_f1": 0.26773049645390073,
+          "point_false_alarm_rate": 0.03784098469727212,
+          "point_precision": 0.3989431968295905,
+          "point_recall": 0.20146764509673115,
+          "point_roc_auc": 0.7887108815502194,
+          "score_p50_us": 6.745,
+          "score_p95_us": 8.379149999999994,
+          "threshold": 2.830334905323437,
+          "timed_single_windows": 30,
+          "tn": 11569,
+          "tp": 302,
+          "true_events": 1
+        },
+        "isolation_forest": {
+          "alert_events": 648,
+          "calibration_observed_rate": 0.009883198562443846,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            9
+          ],
+          "event_f1": 0.0030816640986132513,
+          "event_precision": 0.0015432098765432098,
+          "event_recall": 1.0,
+          "false_alarm_events": 647,
+          "false_alarms_per_1000_normal_points": 170.99135063206919,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.043105754,
+          "fn": 493,
+          "fp": 2056,
+          "median_detection_delay_samples": 9.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.6443719841612332,
+          "point_f1": 0.44113133084849815,
+          "point_false_alarm_rate": 0.1709913506320692,
+          "point_precision": 0.3285434356629654,
+          "point_recall": 0.6711140760507005,
+          "point_roc_auc": 0.7807454914498333,
+          "score_p50_us": 2181.227,
+          "score_p95_us": 2366.29805,
+          "threshold": 0.4927011890281173,
+          "timed_single_windows": 30,
+          "tn": 9968,
+          "tp": 1006,
+          "true_events": 1
+        },
+        "local_global_mad": {
+          "alert_events": 478,
+          "calibration_observed_rate": 0.009883198562443846,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            8
+          ],
+          "event_f1": 0.0041753653444676405,
+          "event_precision": 0.0020920502092050207,
+          "event_recall": 1.0,
+          "false_alarm_events": 477,
+          "false_alarms_per_1000_normal_points": 34.763805721889554,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.000122803,
+          "fn": 1408,
+          "fp": 418,
+          "median_detection_delay_samples": 8.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.2628260436983186,
+          "point_f1": 0.09063745019920319,
+          "point_false_alarm_rate": 0.03476380572188956,
+          "point_precision": 0.1787819253438114,
+          "point_recall": 0.06070713809206137,
+          "point_roc_auc": 0.788934389393328,
+          "score_p50_us": 22.634,
+          "score_p95_us": 33.7416,
+          "threshold": 25.577981651579318,
+          "timed_single_windows": 30,
+          "tn": 11606,
+          "tp": 91,
+          "true_events": 1
+        },
+        "lstm_forecaster": {
+          "alert_events": 764,
+          "calibration_observed_rate": 0.009883198562443846,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            8
+          ],
+          "event_f1": 0.00261437908496732,
+          "event_precision": 0.0013089005235602095,
+          "event_recall": 1.0,
+          "false_alarm_events": 763,
+          "false_alarms_per_1000_normal_points": 75.3493013972056,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 0.361960604,
+          "fn": 558,
+          "fp": 906,
+          "median_detection_delay_samples": 8.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.48387805903451625,
+          "point_f1": 0.56246264196055,
+          "point_false_alarm_rate": 0.0753493013972056,
+          "point_precision": 0.5094748240389821,
+          "point_recall": 0.627751834556371,
+          "point_roc_auc": 0.8288438688555733,
+          "score_p50_us": 268.0285,
+          "score_p95_us": 336.64134999999993,
+          "threshold": 0.44641596914129356,
+          "timed_single_windows": 30,
+          "tn": 11118,
+          "tp": 941,
+          "true_events": 1
+        },
+        "rolling_mad": {
+          "alert_events": 382,
+          "calibration_observed_rate": 0.009883198562443846,
+          "detected_events": 1,
+          "detection_delays_samples": [
+            8
+          ],
+          "event_f1": 0.005221932114882507,
+          "event_precision": 0.002617801047120419,
+          "event_recall": 1.0,
+          "false_alarm_events": 381,
+          "false_alarms_per_1000_normal_points": 30.2727877578177,
+          "false_alert_events_per_scored_hour": null,
+          "fit_seconds": 8.01e-07,
+          "fn": 1475,
+          "fp": 364,
+          "median_detection_delay_samples": 8.0,
+          "median_detection_delay_seconds": null,
+          "point_average_precision": 0.10901949276268277,
+          "point_f1": 0.025437201907790145,
+          "point_false_alarm_rate": 0.030272787757817696,
+          "point_precision": 0.061855670103092786,
+          "point_recall": 0.016010673782521682,
+          "point_roc_auc": 0.497872306310217,
+          "score_p50_us": 19.759500000000003,
+          "score_p95_us": 37.93829999999995,
+          "threshold": 25.000357260738635,
+          "timed_single_windows": 30,
+          "tn": 11660,
+          "tp": 24,
+          "true_events": 1
+        }
+      },
+      "sample_interval_seconds": null,
+      "samples": 18050,
+      "series": "realKnownCause/cpu_utilization_asg_misconfiguration.csv",
+      "test_windows": 13523,
+      "train_end": 4512,
+      "unscored_test_prefix": 15
+    }
+  ],
+  "protocol": "LabGuard NAB real-series holdout: first 25% fit/calibration, 75% untouched scoring; not official NAB scores",
+  "runtime": {
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "platform": "Linux",
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0"
+  },
+  "seeds": [
+    7
+  ],
+  "source_manifest": {
+    "labels_sha256": "1e1fbc4601321aad8d0f8b3784c8134299379f68f6c1f7777565f8ffd57ab6b1",
+    "nab_commit": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+    "series": {
+      "realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv": "ab446fbd8b9f37507eb2fdb06315826d8daeef02e241133ce06e0ee571ba53d9",
+      "realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv": "8942e498de7b40f1b4a6d802755592c09b8fb73ce8f658763a09cb9ea1ea94ac",
+      "realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv": "01613e6f632d067f11a5dfd40a188b0789752b388d9bc77a398bd06333878a76",
+      "realAWSCloudwatch/ec2_disk_write_bytes_1ef3de.csv": "ce3d6c6a652ed7c31a6dd3727a36e128fcac6fb2381c63267ad0fbc02eccd9df",
+      "realAWSCloudwatch/ec2_network_in_257a54.csv": "39104b08f2e0a673b5137eb7681897fcadf0955fedf565740a6a94edc63a81a4",
+      "realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv": "d5df979ef85928769a016cd0f935919d8c2a113926e21e1eb3a5001d688760e2",
+      "realKnownCause/ambient_temperature_system_failure.csv": "230b68ccca20f59d562afd5d24ad52939c9b784386bed0054018358bf9120581",
+      "realKnownCause/cpu_utilization_asg_misconfiguration.csv": "58ba65dc0737cfbac11b51514476d50c438d44011232144bb8d93f392df58f9f",
+      "realKnownCause/ec2_request_latency_system_failure.csv": "98378580aa80157e057c61d59d81daddccc6c65a2c0c800e3f01f603b8215c3f",
+      "realKnownCause/machine_temperature_system_failure.csv": "92bf5b87fc7f9bba8ca0b7ec63ccaac8cb4a1371a258e8c29a10ae9c018d82a4"
+    }
+  },
+  "window": 16
+}

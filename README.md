@@ -8,8 +8,9 @@ service credentials.
 - **Trainable models:** Isolation Forest, dense autoencoder, and a NumPy LSTM
   one-step forecaster.
 - **Simple comparator:** causal rolling median/MAD, using only earlier samples.
-- **Evidence:** three seeded synthetic multichannel streams and one public
-  TSB-AD-U NAB Facility example, with no third-party rows in this repository.
+- **Evidence:** three seeded synthetic multichannel streams, one public
+  TSB-AD-U NAB Facility example, and a frozen seven-series real NAB holdout,
+  with no third-party rows in this repository.
 
 ## Reproduce locally
 
@@ -80,6 +81,17 @@ The synthetic rates use a simulated one-minute sample interval. A median delay
 of zero among hits does **not** mean every event was detected.
 
 ![Generated synthetic CPU, RAM and temperature and measured held-out anomaly scores against four frozen calibration thresholds. Orange bands mark injected events.](results/synthetic-window.svg)
+
+## New real-series holdout
+
+The [NAB holdout study](docs/nab-holdout.md) compares five detectors on seven
+previously untested server/equipment series. A fit-only global MAD combined
+with causal rolling MAD detects 12/12 annotated events (rolling MAD: 11/12)
+and improves macro event F1 from 0.129 to 0.158, but increases false-point
+burden. The frozen results include all four original baselines, three
+explicit chronology exclusions, per-series/source-group metrics and
+checksum-pinned reproduction instructions. This is not an official benchmark
+score; existing default methods and previously recorded reports are unchanged.
 
 ## Optional local telemetry capture
 
