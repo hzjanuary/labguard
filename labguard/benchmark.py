@@ -17,7 +17,8 @@ from .models import detectors
 
 
 def evaluate_series(
-    series: Series, window: int, rate: float, seed: int, epochs: int
+    series: Series, window: int, rate: float, seed: int, epochs: int,
+    *, extra_models: dict | None = None,
 ) -> tuple[dict, dict]:
     if not 0.001 <= rate <= 0.20 or not 1 <= epochs <= 60:
         raise ValueError(
@@ -26,7 +27,12 @@ def evaluate_series(
     p = partition(series, window)
     results = {}
     signals = {}
-    for name, model in detectors(seed, epochs).items():
+    models = detectors(seed, epochs)
+    if extra_models:
+        if models.keys() & extra_models.keys():
+            raise ValueError("Additional detectors cannot replace existing baselines.")
+        models.update(extra_models)
+    for name, model in models.items():
         t = perf_counter_ns()
         model.fit(p.fit)
         fit_seconds = (perf_counter_ns() - t) / 1e9
