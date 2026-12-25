@@ -5,6 +5,8 @@ from __future__ import annotations
 import numpy as np
 from sklearn.metrics import average_precision_score, roc_auc_score
 
+from .data import binary_labels
+
 
 def runs(mask: np.ndarray) -> list[tuple[int, int]]:
     marks = np.diff(np.pad(np.asarray(mask, dtype=np.int8), 1))
@@ -22,7 +24,7 @@ def ratio(a: int, b: int) -> float | None:
 
 
 def evaluate(labels: np.ndarray, scores: np.ndarray, threshold: float) -> dict:
-    y, s = np.asarray(labels, dtype=bool), np.asarray(scores, dtype=float)
+    y, s = binary_labels(labels), np.asarray(scores, dtype=float)
     if (
         y.ndim != 1
         or y.shape != s.shape
@@ -35,6 +37,8 @@ def evaluate(labels: np.ndarray, scores: np.ndarray, threshold: float) -> dict:
     tp, fp = int((pred & y).sum()), int((pred & ~y).sum())
     fn, tn = int((~pred & y).sum()), int((~pred & ~y).sum())
     actual, alerts = runs(y), runs(pred)
+    false_runs = runs(pred & ~y)
+    false_lengths = [end - start for start, end in false_runs]
     i = j = 0
     delay = []
     while i < len(actual) and j < len(alerts):
@@ -73,6 +77,11 @@ def evaluate(labels: np.ndarray, scores: np.ndarray, threshold: float) -> dict:
         "true_events": len(actual),
         "alert_events": len(alerts),
         "false_alarm_events": len(alerts) - hit,
+        # Even a matched alert can span many normal samples. Measure those
+        # contiguous segments separately from unmatched predicted events.
+        "false_positive_segments": len(false_runs),
+        "longest_false_positive_segment_samples": max(false_lengths, default=0),
+        "alert_occupancy": ratio(tp + fp, len(y)),
         "median_detection_delay_samples": float(np.median(delay)) if delay else None,
         "detection_delays_samples": delay,
     }

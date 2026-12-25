@@ -57,6 +57,16 @@ class DatasetTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_tsb(path)
 
+    def test_invalid_label_and_feature_shapes_rejected_before_partition(self):
+        a = synthetic(7, 1024)
+        for invalid in (a.labels.reshape(-1, 1), np.full(1024, np.nan),
+                        np.full(1024, 2), np.full(1024, "0")):
+            with self.subTest(dtype=invalid.dtype, shape=invalid.shape):
+                with self.assertRaisesRegex(ValueError, "binary labels"):
+                    partition(Series(a.values, invalid, a.train_end, a.name, a.columns), 16)
+        with self.assertRaisesRegex(ValueError, "aligned"):
+            partition(Series(a.values[:, :0], a.labels, a.train_end, a.name, ()), 16)
+
     def test_train_prefix_not_silently_repaired(self):
         series = synthetic(19, 1024)
         series.labels[0] = 1
@@ -77,6 +87,25 @@ class MetricTests(unittest.TestCase):
         self.assertEqual(
             (result["tp"], result["fp"], result["tn"], result["fn"]), (3, 3, 2, 1)
         )
+
+    def test_matched_alert_does_not_hide_false_positive_burden(self):
+        # A single matched alert includes a normal prefix and suffix.
+        labels = [0, 0, 1, 1, 0, 0, 0, 0]
+        result = evaluate(labels, [1, 1, 1, 1, 1, 1, 1, 0], 0.5)
+        self.assertEqual(result["false_alarm_events"], 0)
+        self.assertEqual(result["false_positive_segments"], 2)
+        self.assertEqual(result["longest_false_positive_segment_samples"], 3)
+        self.assertEqual(result["alert_occupancy"], 7 / 8)
+        clean = evaluate(labels, labels, 0.5)
+        self.assertEqual(clean["false_positive_segments"], 0)
+        self.assertEqual(clean["longest_false_positive_segment_samples"], 0)
+        self.assertEqual(clean["alert_occupancy"], 2 / 8)
+
+    def test_malformed_labels_do_not_become_anomalies(self):
+        for labels in ([0, np.nan], [0, 2], [0, -1], ["0", "1"], [[0], [1]]):
+            with self.subTest(labels=labels):
+                with self.assertRaisesRegex(ValueError, "binary labels"):
+                    evaluate(labels, [0, 1], 0.5)
 
     def test_empty_truth_has_no_rank_metrics_and_no_faked_recall(self):
         result = evaluate(np.zeros(5), np.arange(5), 6)
@@ -164,6 +193,14 @@ class CliTests(unittest.TestCase):
                 self.assertTrue(0 <= row["event_recall"] <= 1)
                 self.assertGreater(row["score_p95_us"], 0)
                 self.assertGreaterEqual(row["false_alert_events_per_scored_hour"], 0)
+                self.assertEqual(row["alert_occupancy"], (row["tp"] + row["fp"]) /
+                                 (row["tp"] + row["fp"] + row["tn"] + row["fn"]))
+                self.assertLessEqual(row["longest_false_positive_segment_samples"], row["fp"])
+                self.assertLessEqual(row["false_positive_segments"], row["fp"])
+            for summary in run["macro_by_series"].values():
+                self.assertEqual(summary["alert_occupancy"]["series_count"], 1)
+                self.assertEqual(summary["false_positive_segments"]["series_count"], 1)
+                self.assertEqual(summary["longest_false_positive_segment_samples"]["series_count"], 1)
             retry = subprocess.run(
                 cmd, check=False, capture_output=True, text=True, timeout=20
             )

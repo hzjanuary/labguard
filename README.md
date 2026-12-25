@@ -75,7 +75,10 @@ external CSVs is in samples, not assumed time units.
 
 See the complete [synthetic report](results/synthetic.json) and the
 [official-sample report](results/tsb-ad-nab.json) for per-series counts,
-thresholds, splits, timings, and exclusions. Timing is one machine’s
+thresholds, splits, timings, and exclusions. New runs additionally report
+alert occupancy and contiguous normal-only false-positive segments, so a long
+matched alarm cannot hide its false-positive span. The archived reports are
+unchanged. Timing is one machine’s
 single-window inference cost, excluding feature-window construction and fit.
 The synthetic rates use a simulated one-minute sample interval. A median delay
 of zero among hits does **not** mean every event was detected.

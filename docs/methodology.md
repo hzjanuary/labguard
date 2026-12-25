@@ -21,7 +21,18 @@
    adjustment fills missed points. Report event precision/F1/recall, unmatched
    alerts and delay from event onset to the first overlapping alert point.
    Delay is reported only for hits; read it alongside recall. No denominator
-   returns JSON null.
+   returns JSON null. Non-binary, missing or non-vector labels are rejected
+   rather than silently treated as positive (or negative).
+   New reports additionally record contiguous false-positive segments
+   (runs of predicted positive points that are actually normal), the
+   longest such segment in samples (zero if none), and alert occupancy
+   (the fraction of all scored points predicted anomalous). A matched alert
+   may contain multiple false-positive segments; these are distinct from
+   unmatched alert events. For example, a single matched alert spanning
+   two anomaly points and five normal points has zero unmatched alert
+   events but five false-positive points. These measures complement event
+   matching, not replace it, and do not modify any detector or calibration
+   threshold. Previous published reports predate these additive fields.
 6. Synthetic telemetry has a defined one-minute cadence; only it reports
    false alert episodes per hour of scored time and delay in seconds. TSB-AD
    delays use samples, not inferred minutes.

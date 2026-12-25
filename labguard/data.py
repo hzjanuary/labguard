@@ -10,6 +10,19 @@ from pathlib import Path
 import numpy as np
 
 
+def binary_labels(labels: np.ndarray) -> np.ndarray:
+    """Reject invalid labels before coercing them into boolean masks."""
+    y = np.asarray(labels)
+    if (
+        y.ndim != 1
+        or not y.size
+        or y.dtype.kind not in "biuf"
+        or not np.isin(y, (0, 1)).all()
+    ):
+        raise ValueError("Expected non-empty, one-dimensional binary labels.")
+    return y.astype(bool)
+
+
 @dataclass(frozen=True)
 class Series:
     values: np.ndarray
@@ -125,8 +138,14 @@ def partition(series: Series, window: int) -> Partitions:
     cutoff = series.train_end
     fit_end = 3 * cutoff // 4
     values = np.asarray(series.values, dtype=float)
-    y = np.asarray(series.labels)
-    if values.ndim != 2 or len(values) != len(y) or not np.isfinite(values).all():
+    y = binary_labels(series.labels)
+    if (
+        values.ndim != 2
+        or values.shape[1] == 0
+        or len(values) != len(y)
+        or len(series.columns) != values.shape[1]
+        or not np.isfinite(values).all()
+    ):
         raise ValueError("Expected aligned, finite feature rows and labels.")
     if min(fit_end, cutoff - fit_end, len(y) - cutoff) < window + 4:
         raise ValueError(
