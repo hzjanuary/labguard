@@ -105,6 +105,33 @@ groups; the JSON includes both macro source-group summaries and all
 per-series metrics so this tradeoff remains visible. A sustained alert may
 overlap an annotation window without pinpointing the true onset.
 
+### Post-hoc paired sensitivity (archived counters only)
+
+The [reproducible diagnostic](../results/nab-sensitivity.md) preserves the
+all-seven primary macro table and computes every leave-one-series-out fold.
+Run `python -m labguard.nab_sensitivity results/nab-real-holdout.json`
+to regenerate the diagnostic without running detectors or accessing data.
+
+The RDS CPU series is the only source of incremental detections: 1/2 → 2/2
+windows, with the additional recorded delay of 190 samples relative to the
+annotation window, not physical onset. Omitting it solely as a sensitivity
+check leaves both detectors hitting 10/10 windows and reduces macro event F1
+from 0.09540 to 0.08876. The other six omissions retain a positive candidate
+F1 difference. This identifies the influence of one trace, not a reason to
+exclude it from the primary result.
+
+Pooled false-positive points rise from 600 to 1,309 across 29,768 normal
+points; RDS contributes 650 of the 709 additional points (91.7%). Its unmatched
+alert episodes nonetheless remain 3 → 3. Pooled unmatched episodes increase
+from 615 to 723; the ASG misconfiguration series accounts for 96 of those
+108 additional episodes (88.9%) with unchanged window detection. These pooled
+integer counts are separate from the unweighted per-series rates in the
+primary table. A matched run may include normal points, and an unmatched run
+can overlap an already matched annotation. Neither archived counter measures
+real human notifications or time-normalized paging overhead. The current archive
+does not contain pointwise predictions needed to recover false-positive
+segment lengths introduced by later scoring code.
+
 These data are univariate, come from one corpus, and represent a small,
 correlated sample of telemetry types. Thresholds calibrated on the short
 early block need not maintain their nominal false-positive rate during
