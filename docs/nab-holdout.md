@@ -16,9 +16,12 @@ and [official annotation windows](https://github.com/numenta/NAB/blob/ea702d75cc
 are separate from LabGuard. We use only published numerical server and
 equipment metrics, not user-specific or personal telemetry. No raw data or
 annotation rows are redistributed. The manifest pins the bytes of all ten
-preselected CSV files and the label file; the loader requires the exact file
-hashes, and source bytes were additionally verified against the Git blobs at
-the pinned revision.
+preselected CSV files and the label file. The loader first checks a pinned
+SHA-256 of the manifest in canonical JSON form (sorted keys and compact
+separators), then verifies the source files against those exact hashes.
+Changing a source file and its manifest hash therefore cannot silently
+substitute a different cohort. Source bytes were additionally verified
+against the Git blobs at the pinned revision.
 
 Select five AWS metric series (three distinct EC2 CPU streams, one network
 and one RDS CPU stream), a disk-write series, and four known-cause equipment

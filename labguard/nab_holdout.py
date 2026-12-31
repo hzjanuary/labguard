@@ -21,6 +21,8 @@ CALIBRATION_TAIL = 0.01
 SEED = 7
 EPOCHS = 8
 NAB_COMMIT = "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140"
+# Bind the manifest contents to the published cohort, not just its path names.
+MANIFEST_SHA256 = "ba7c87b6c240b53efc3b89acacdb125b1bf13b7f05735b093f03acfef852983e"
 # Freeze selection by domain/metric before evaluating any detectors. The candidate
 # uses no empirical tuning on these traces. Exclude the old TSB-NAB pilot.
 PATHS = (
@@ -116,7 +118,8 @@ def read_series(path: Path, key: str, windows: dict) -> tuple[Series, str | None
 
 
 def run(nab_dir: Path, manifest: dict) -> dict:
-    if manifest.get("nab_commit") != NAB_COMMIT or tuple(manifest["series"]) != PATHS:
+    canonical = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    if hashlib.sha256(canonical).hexdigest() != MANIFEST_SHA256:
         raise ValueError("Unexpected frozen holdout manifest.")
     label_path = nab_dir / "labels" / "combined_windows.json"
     if digest(label_path) != manifest["labels_sha256"]:
@@ -124,7 +127,8 @@ def run(nab_dir: Path, manifest: dict) -> dict:
     windows = json.loads(label_path.read_text(encoding="utf-8"))
     rows, excluded, eligible = [], [], []
     # Check all pinned sources and freeze eligibility before model scoring.
-    for key, expected in manifest["series"].items():
+    for key in PATHS:
+        expected = manifest["series"][key]
         path = nab_dir / "data" / key
         if digest(path) != expected:
             raise ValueError(f"NAB source checksum mismatch: {key}")
