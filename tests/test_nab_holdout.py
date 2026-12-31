@@ -1,4 +1,6 @@
+import copy
 import csv
+import hashlib
 import json
 import tempfile
 import unittest
@@ -10,7 +12,7 @@ import numpy as np
 
 from labguard.benchmark import evaluate_series
 from labguard.data import synthetic
-from labguard.nab_holdout import LocalGlobalMAD, contains_prior_signature, prefix_digest, read_series, run
+from labguard.nab_holdout import MANIFEST_SHA256, LocalGlobalMAD, contains_prior_signature, prefix_digest, read_series, run
 
 
 class LocalGlobalMADTests(unittest.TestCase):
@@ -87,6 +89,28 @@ class NABTests(unittest.TestCase):
                 float(np.mean([r["models"][model]["event_f1"] for r in rows]))
             )
         self.assertEqual(sum(r["models"]["local_global_mad"]["detected_events"] for r in rows), 12)
+
+    def test_frozen_manifest_binds_hashes_before_source_reads(self):
+        base = Path(__file__).resolve().parents[1] / "results"
+        manifest = json.loads((base / "nab-holdout-manifest.json").read_text())
+        canonical = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), MANIFEST_SHA256)
+        with patch("labguard.nab_holdout.digest") as source_digest:
+            altered = copy.deepcopy(manifest)
+            altered["series"][next(iter(altered["series"]))] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "frozen"):
+                run(Path("unused"), altered)
+            altered = copy.deepcopy(manifest)
+            altered["labels_sha256"] = "0" * 64
+            with self.assertRaisesRegex(ValueError, "frozen"):
+                run(Path("unused"), altered)
+            source_digest.assert_not_called()
+            source_digest.return_value = "0" * 64
+            reordered = dict(reversed(list(manifest.items())))
+            reordered["series"] = dict(reversed(list(manifest["series"].items())))
+            with self.assertRaisesRegex(ValueError, "annotation checksum"):
+                run(Path("unused"), reordered)
+            source_digest.assert_called_once_with(Path("unused/labels/combined_windows.json"))
 
     def test_manifest_rejects_changed_candidate_set(self):
         with self.assertRaisesRegex(ValueError, "frozen"):
